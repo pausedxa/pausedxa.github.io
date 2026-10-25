@@ -1011,7 +1011,7 @@ const renderGigs = y => {
       <span class="d">${g[1]} ${g[0]}</span>
       <span class="w">${g[2]}<small>${g[3]}</small></span>
       <span class="p">${g[4]}</span>
-      <a href="${g[6]}" target="_blank" rel="noopener">${g[7]} ↗</a>
+      ${g[6] !== '#' ? `<a href="${g[6]}" target="_blank" rel="noopener">${g[7]} ↗</a>` : '<span></span>'}
     </li>`).join('');
 };
 const buildYears = () => {
