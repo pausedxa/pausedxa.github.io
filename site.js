@@ -229,11 +229,10 @@ function render(def){
   };
   rows.forEach(r => {
     r.onmouseenter = () => { if (phone() || flat[+r.dataset.i].still) return; clearTimeout(back); if (shown !== flat[+r.dataset.i]) show(flat[+r.dataset.i]); };
-    r.onmouseleave = () => { if (phone() || !def.restore) return; back = setTimeout(() => { const home = chosen || def.start || flat[0]; if (shown !== home) show(home); }, 150); };
     r.onclick = () => { if (!phone() && flat[+r.dataset.i].still) return; choose(r.classList.contains('on') && phone() ? null : r); };
     r.onkeydown = e => { if (e.key === 'Enter') r.click(); };
   });
-  main.querySelector('.panel').onmouseleave = () => { if (!phone()) show(chosen || def.start || flat[0]); };
+  // the pane keeps the last hovered item when the mouse leaves the list (Harsh, 24 Dec)
   show(def.start || flat[0]);
 
   // year filter + places on the performances page
