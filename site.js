@@ -114,7 +114,7 @@ const PAGES = {
         <p class="cat">Venues</p><ul class="cols">${S.performances.venues.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>` } };
   },
 
-  'listen.html'(){
+  'listen.html'(S){
     return { title: 'Listen', intro: 'Sets, pieces and loops.',
       pills: `<a class="pill" href="https://pausedxa.bandcamp.com/">Bandcamp</a><a class="pill" href="https://soundcloud.com/dxa770">SoundCloud</a>`,
       groups: [
@@ -123,18 +123,21 @@ const PAGES = {
           { d:'Jul 2026', t:'Future Intel, The Hague', c:'live broadcast · video', img:'set-future-intel-hague.jpg', wide:true, html:`<h2>Future Intel, The Hague</h2><div class="txt"><p>Live broadcast, 16 July 2026.</p></div>`, link:'https://www.youtube.com/watch?v=cVjc865nz4I', label:'Watch on YouTube' },
           { d:'Feb 2026', t:'Live at Omnivoid ed.005', c:'Aura Studios, Chennai · video', img:'set-omnivoid-live.jpg', wide:true, html:`<h2>Live at Omnivoid ed.005</h2><div class="txt"><p>Bedtime Sonic Fables with water cymatics. Aura Studios, Chennai, 7 February 2026.</p></div>`, link:'https://youtu.be/xvVE1rS0Ldc', label:'Watch on YouTube' },
         ]],
-        ['Remixes', [
-          { d:'Dec 2026', t:'Celestial Awe (pause.dxa Remix)', c:'Rumpistol · Nebula remixes', img:'remix-celestial-awe.jpg', full:true,
-            html:`<h2>Celestial Awe (pause.dxa Remix)</h2><div class="txt"><p>Our remix of Rumpistol’s Celestial Awe, from the Nebula remixes on The Rust Music. Released 9 December 2026.</p></div>`, link:'https://www.youtube.com/watch?v=38myC3A1t78', label:'Listen on YouTube' },
-        ]],
         ['Bandcamp', [
           { d:'2023', t:'pause', c:'sound immersion', wide:true,
             html:`<h2>pause</h2><div class="txt"><p>sound immersion · 2023</p></div><iframe title="pause on Bandcamp" style="border:0;width:100%;height:120px;margin-top:10px" src="https://bandcamp.com/EmbeddedPlayer/track=2429449998/size=large/bgcol=f4f3f0/linkcol=1d1e1c/tracklist=false/artwork=small/transparent=true/" seamless></iframe>`,
             link:'https://pausedxa.bandcamp.com/track/pause', label:'Open on Bandcamp' },
         ]],
+        ['Sleep audio series', ['forest bathing','spacious silence','terra luna','water drifting'].map(t => ({ d:'2026', t, c:'Nāda for Sleep · Jñāna', img:'collab-jnana-nada.jpg', full:true,
+          html:`<h2>${t}</h2><div class="txt"><p>One of four long-form tracks we made for Jñāna’s Nāda for Sleep series, weaving Dhrupad vocals with electronic drones. Released in January 2026.</p></div>`,
+          link:S.projects.jnana_link, label:'Listen on Jñāna' }))],
         ['SoundCloud', TRACKS.map(([t,s,id]) => ({ d:(s.match(/\d{4}/)||[''])[0], t, c:s.replace(/ ?· ?\d{4}|\d{4}/,'') || 'track', wide:true,
           html:`<h2>${esc(t)}</h2><div class="txt"><p>${esc(s)}</p></div><iframe title="${esc(t)}" width="100%" height="166" style="border:0;margin-top:10px" allow="autoplay" src="https://w.soundcloud.com/player/?url=${encodeURIComponent('https://soundcloud.com/dxa770/'+id)}&color=%231d1e1c&visual=false&show_comments=false"></iframe>`,
           link:'https://soundcloud.com/dxa770/'+id, label:'Open on SoundCloud' }))],
+        ['Remixes', [
+          { d:'Dec 2026', t:'Celestial Awe (pause.dxa Remix)', c:'Rumpistol · Nebula remixes', img:'remix-celestial-awe.jpg', full:true,
+            html:`<h2>Celestial Awe (pause.dxa Remix)</h2><div class="txt"><p>Our remix of Rumpistol’s Celestial Awe, from the Nebula remixes on The Rust Music. Released 9 December 2026.</p></div>`, link:'https://www.youtube.com/watch?v=38myC3A1t78', label:'Listen on YouTube' },
+        ]],
       ] };
   },
 
