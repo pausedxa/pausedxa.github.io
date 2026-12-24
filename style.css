@@ -1,0 +1,146 @@
+/* pause.dxa — Khoj-inspired preview: split screen, dark list panel, light detail pane.
+   Palette from the live site: ink, paper, Pigeon grey, Almond Blossom pink, white in place of Acid Lime (Harsh, 24 Dec). */
+:root{
+  --ink:#1d1e1c; --paper:#f4f3f0; --soft:#e4e3de; --line:#3a3b38; --line-l:#d6d5cf;
+  --pigeon:#898b86; --muted:#6b6d68; --pink:#f9bdc6; --lime:#ffffff;
+  --rail:56px; --top:58px; --foot:46px;
+  --f:"Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+.brand{text-transform:none}
+
+/* ---------- frame ---------- */
+.rail{position:fixed;left:0;top:0;bottom:0;width:var(--rail);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:30}
+.rail button{background:none;border:0;cursor:pointer;padding:10px;color:var(--ink)}
+.rail .vert{position:absolute;bottom:62px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;color:var(--muted);text-decoration:none}
+.top{position:fixed;left:var(--rail);right:0;top:0;height:var(--top);display:flex;align-items:center;gap:4px;padding-right:22px;z-index:20;background:var(--paper)}
+.top nav{display:flex;gap:2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{white-space:nowrap;text-decoration:none;font-size:15px;padding:7px 14px;border:1px solid transparent;border-radius:999px;transition:border-color .4s}
+.top nav a:hover{border-color:var(--line-l)}
+.top nav a[aria-current="page"]{border-color:var(--ink)}
+.top .mark{margin-left:auto;font-size:26px;font-weight:600;letter-spacing:-.02em;text-decoration:none;white-space:nowrap;padding-left:18px}
+
+.app{position:fixed;left:var(--rail);right:0;top:var(--top);bottom:var(--foot)}
+.split{display:grid;grid-template-columns:minmax(380px,47%) 1fr;height:100%}
+
+/* ---------- dark list panel ---------- */
+.panel{background:var(--ink);color:var(--paper);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#444 transparent}
+.panel .head{padding:44px 44px 34px;border-bottom:1px solid var(--line)}
+.panel h1{font-weight:300;font-size:clamp(44px,5vw,70px);line-height:1;margin:0 0 18px;letter-spacing:-.02em}
+.panel .intro{color:#cfcfca;max-width:520px;margin:0 0 22px;font-size:17px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:none;color:inherit;font:inherit;font-size:15px;border:1px solid #6b6c68;border-radius:999px;padding:7px 16px;cursor:pointer;text-decoration:none;transition:background .4s,color .4s,border-color .4s}
+.pill:hover{border-color:var(--paper)}
+.pill.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.pill .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);margin-right:8px;vertical-align:1px}
+.panel .group{padding:30px 44px 10px;font-size:18px}
+.rows{list-style:none;margin:0;padding:0 44px 40px}
+.row{display:grid;grid-template-columns:96px 1fr 38%;gap:16px;padding:14px 8px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14.5px;transition:background .35s}
+.row:first-child{border-top:1px solid var(--line)}
+.row .d{color:#a9aaa5}
+.row .t{color:var(--paper)}
+.row .c{color:#a9aaa5}
+.row:hover,.row.on{background:#2a2b28}
+.row.on .t{text-decoration:underline;text-decoration-color:var(--lime);text-underline-offset:4px}
+.row .up{display:inline-block;margin-left:6px;background:var(--lime);color:var(--ink);font-size:11.5px;padding:0 6px;border-radius:2px}
+
+/* ---------- light detail pane ---------- */
+.pane{overflow-y:auto;padding:64px 56px 60px}
+.detail{display:grid;grid-template-columns:minmax(220px,46%) 1fr;gap:30px;align-items:start;animation:fade .5s ease}
+.detail.wide{grid-template-columns:1fr}
+.detail .media{background:var(--soft);aspect-ratio:1/1;overflow:hidden}
+.detail.wide .media{aspect-ratio:16/9}
+.detail .media img,.detail .media video{width:100%;height:100%;object-fit:cover}
+.detail h2{font-size:clamp(26px,2.4vw,34px);font-weight:600;line-height:1.12;margin:0 0 14px;letter-spacing:-.01em}
+.detail .txt p{margin:0 0 12px;color:#4a4b47;font-size:15.5px}
+.detail .cat{color:var(--muted);font-size:14.5px;margin-top:14px}
+.detail .go{display:inline-block;margin-top:16px;font-size:15px;border:1px solid var(--ink);border-radius:999px;padding:7px 16px;text-decoration:none;transition:background .4s,color .4s}
+.detail .go:hover{background:var(--ink);color:var(--paper)}
+.bigdate{font-size:clamp(60px,7vw,110px);font-weight:300;line-height:.95;letter-spacing:-.03em;margin-bottom:18px}
+.email{font-size:clamp(26px,3vw,44px);font-weight:300;text-decoration:none;border-bottom:2px solid currentColor}
+.stages{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:20px}
+.stages b{display:block;font-weight:600;margin-bottom:4px}
+.stages span{color:#4a4b47;font-size:14.5px}
+.cols{columns:2;column-gap:30px;font-size:15px;color:#4a4b47;padding:0;list-style:none}
+.cols li{break-inside:avoid;padding:3px 0}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* ---------- bottom marquee ---------- */
+.ticker{position:fixed;left:var(--rail);right:0;bottom:0;height:var(--foot);overflow:hidden;display:flex;align-items:center;background:var(--paper);border-top:1px solid var(--line-l);z-index:20}
+.ticker .belt{display:flex;gap:52px;white-space:nowrap;animation:belt 70s linear infinite;padding-left:52px}
+.ticker:hover .belt{animation-play-state:paused}
+.ticker a{text-decoration:none;font-size:17px;text-transform:uppercase;letter-spacing:.02em}
+.ticker a .brand{text-transform:none}
+.ticker a:hover{text-decoration:underline;text-underline-offset:4px}
+@keyframes belt{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- full-screen menu ---------- */
+.menu{position:fixed;inset:0;background:var(--paper);z-index:40;display:none}
+.menu.open{display:block;animation:fade .45s ease}
+.menu > svg{position:absolute;left:0;top:0;height:100%;width:auto}
+.menu .lists{position:absolute;left:calc(var(--rail) + 50px);right:40px;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:repeat(3,minmax(0,220px));gap:30px 60px;color:var(--paper)}
+.menu .lists a{display:block;text-decoration:none;font-size:17px;padding:4px 0}
+.menu .lists a:hover{text-decoration:underline;text-decoration-color:var(--lime);text-underline-offset:4px}
+.menu .lists .h{color:var(--pigeon);font-size:13px;margin-bottom:8px}
+.menu .x{position:absolute;left:0;top:0;bottom:0;width:var(--rail);display:flex;align-items:center;justify-content:center;background:none;border:0;color:var(--paper);cursor:pointer;z-index:2}
+.menu .mark{position:absolute;right:22px;top:12px;font-size:26px;font-weight:600;text-decoration:none}
+.menu small{position:absolute;right:22px;bottom:18px;color:var(--muted);font-size:13px}
+
+/* ---------- phone / small screens: normal scrolling, detail opens under its row ---------- */
+@media (max-width:900px){
+  :root{--rail:0px}
+  .rail{top:auto;bottom:auto;height:var(--top);width:56px;left:auto;right:0;z-index:31}
+  .rail .vert{display:none}
+  .top{left:0;padding-right:60px}
+  .top nav{display:none}
+  .top .mark{margin-left:16px;padding-left:0;font-size:22px}
+  .app{position:static;padding-top:var(--top);padding-bottom:var(--foot)}
+  .split{display:block;height:auto}
+  .panel{overflow:visible}
+  .panel .head{padding:34px 16px 26px}
+  .panel .group{padding:24px 16px 8px}
+  .rows{padding:0 16px 30px}
+  .row{grid-template-columns:72px 1fr;font-size:14px}
+  .row .c{grid-column:2}
+  .pane{display:none}
+  .inline{background:var(--paper);color:var(--ink);padding:20px 14px 24px;margin:0 -16px}
+  .inline .detail{grid-template-columns:1fr}
+  .menu .lists{grid-template-columns:1fr 1fr;left:24px;right:16px}
+  .ticker{left:0}
+}
+@media (prefers-reduced-motion:reduce){.ticker .belt{animation:none}.detail,.menu.open{animation:none}}
+.rows.nod .row{grid-template-columns:1fr 42%}
+.rows.nod .d{display:none}
+
+/* ---------- opening (Home only) ---------- */
+.opening{position:fixed;inset:0;z-index:100;background:var(--ink);color:#fff;display:grid;place-items:center;overflow:hidden;
+  clip-path:inset(0 0 0 0);transition:clip-path 1.4s cubic-bezier(.7,0,.2,1),background-color 1.4s ease,opacity .5s ease 1.2s}
+.opening canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity 1s ease}
+.opening .in-t{position:relative;text-align:center;transition:opacity .8s ease}
+.opening h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"SOFT" 100,"opsz" 144;font-weight:300;font-size:clamp(72px,15vw,240px);line-height:.9;letter-spacing:-.03em;
+  opacity:0;animation:in-rise 2.2s ease .5s forwards}
+.opening h1 span{color:#fff}
+.opening p{margin:18px 0 0;font-size:clamp(16px,1.6vw,22px);opacity:0;animation:in-rise 2s ease 1.4s forwards}
+.opening p em{font-family:"Fraunces",Georgia,serif;font-style:italic}
+.opening .in-skip{position:absolute;right:26px;bottom:22px;background:none;border:1px solid rgba(244,243,240,.6);color:var(--paper);border-radius:999px;padding:6px 16px;font:inherit;font-size:14px;cursor:pointer}
+.opening.out{background:var(--ink);opacity:0}
+.opening.out canvas,.opening.out .in-t,.opening.out .in-skip{opacity:0}
+@keyframes in-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.opening h1,.opening p{animation-duration:.01s}}
+.ticker a.lc{text-transform:none}
+.detail .media.full{aspect-ratio:auto;background:none}
+.detail .media.full img{height:auto;object-fit:contain}
+.detail .media.logo{padding:0}
+
+/* home: small live-set player, bottom right */
+.pill .tri{display:inline-block;width:0;height:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-right:8px;vertical-align:0}
+.mini{position:fixed;right:20px;bottom:calc(var(--foot) + 16px);width:min(420px,calc(100vw - 32px));z-index:60;background:var(--ink);color:var(--paper);box-shadow:0 12px 40px rgba(0,0,0,.25);animation:fade .5s ease}
+.mini .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 8px 7px 12px;font-size:13px}
+.mini .bar button{background:none;border:0;color:var(--paper);font-size:22px;line-height:1;cursor:pointer;padding:0 6px}
+.mini iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+@media (max-width:900px){.mini{right:16px}}

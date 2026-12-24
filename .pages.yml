@@ -353,3 +353,4 @@ content:
           - { name: place, label: "Place (venue · city)", type: string }
           - { name: link, label: "Link (web address)", type: string }
           - { name: link_label, label: "Link button text (e.g. post, video)", type: string }
+          - { name: image, label: "Picture (optional): file name in assets, e.g. gig-4bid-logo.png. Leave empty to show the date in big letters.", type: string }
