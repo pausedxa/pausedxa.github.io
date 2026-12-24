@@ -62,11 +62,10 @@ const PAGES = {
       groups: [['', [
         { d:'', t:'Sahitya', c:a.sahitya_roles, img:'deck-sahitya.jpg', html:`<h2>Sahitya</h2><div class="cat">${esc(a.sahitya_roles)}</div><div class="txt" style="margin-top:12px">${P(fmt(a.sahitya_bio))}</div>` },
         { d:'', t:'Harsh', c:a.harsh_roles, img:'deck-harsh.jpg', html:`<h2>Harsh</h2><div class="cat">${esc(a.harsh_roles)}</div><div class="txt" style="margin-top:12px">${P(fmt(a.harsh_bio))}</div>` },
+      ]], ['Elements of the performance', [
         { d:'', t:'Dhrupad', c:'the tradition we draw from', wide:true, html:`<h2>Dhrupad</h2><div class="txt">${P(fmt(d.intro), fmt(d.text_1), fmt(d.text_2))}</div>
             <div class="stages">${[1,2,3,4].map(i=>`<div><b>${esc(d['stage_'+i+'_name'])}</b><span>${fmt(d['stage_'+i+'_text'])}</span></div>`).join('')}</div>
             <p class="cat">${fmt(d.stages_note)}</p>` },
-      ]], ['Elements of the performance', [
-        { d:'', t:'Dhrupad', c:'voice', img:'deck-trees.jpg', html:`<h2>Dhrupad</h2><div class="txt"><p>A form of Indian classical music known for its intricate, expressive structure and meditative quality. The key to our exploration is <em>alaap</em>, which gradually unfolds the emotion and builds up the intensity and expressiveness of a raag. Deep, resonant vocal techniques produce a powerful, earthy sound, carried by drones and live, evolving soundscapes.</p></div>` },
         { d:'', t:'Electronic sounds', c:'drones, modular synthesis, field recordings', img:'deck-vcv-tree.jpg', html:`<h2>Electronic sounds</h2><div class="txt"><p>Immersive soundscapes with pulsating drones, built with modular synthesis on VCV Rack and field recordings. An hour-long piece that guides you through the phases of the sleep cycle, inspired by the non-linear state of dreams. A conversation between drones and dhrupad vocals, shaped in dialogue with ecology: field recordings of water, fire, air, space and other natural elements.</p></div>` },
         { d:'', t:'Cymatics', c:'sound made visible', img:'deck-cymatics-neon.jpg', html:`<h2>Cymatics</h2><div class="cat" style="margin:-6px 0 12px">sound made visible</div><div class="txt"><p>A bass shaker excites a water surface, generating waveforms that evolve in real time with the music, projected onto the wall. Throughout the set we play the visuals too: the shaker’s frequency, and the colour and strobing of addressable lights above. It all shifts with the sleep cycle, from deep rhythmic pulses to chaotic, dreamlike distortions.</p></div>` },
       ]]] };
