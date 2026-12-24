@@ -40,10 +40,9 @@ const PAGES = {
     const p = S.projects, f = S.features, up = G.filter(isUpcoming).reverse();
     return { title: 'pause.dxa', brandTitle: true, intro: fmt(S.about.intro),
       pills: `<button class="pill" id="listen"><span class="dot"></span><span>press to listen</span></button><button class="pill" id="watch"><span class="tri"></span><span>press to watch live set</span></button>`,
-      restore: true,
       start: { img: 'bsf-omnivoid-2026.jpg', full: true, wide: true, html: `<h2>${fmt(S.opening.tagline)}</h2><div class="txt"><p>${esc(S.performances.photo_caption)}</p></div>` },
       groups: [
-        ['Upcoming', up.map(gigItem)],
+        ['Upcoming', up.map((g,i) => Object.assign(gigItem(g,i), { still:true }))],
         ['Projects', [
           { d:'2026', t:p.bsf_title, c:p.bsf_label, img:'bsf-omnivoid-2026.jpg', html:`<h2>${fmt(p.bsf_title)}</h2><div class="txt">${P(fmt(S.bedtime_sonic_fables.intro))}</div>`, link:'projects.html', label:'Projects' },
           { d:'2023', t:p.tsiy_title, c:p.tsiy_label, img:'tsiy-garden-duo.jpg', html:`<h2>${fmt(p.tsiy_title)}</h2><div class="txt">${P(fmt(p.tsiy_text_1))}</div>`, link:'projects.html', label:'Projects' },
@@ -229,9 +228,9 @@ function render(def){
     else show(chosen || def.start || flat[0]);
   };
   rows.forEach(r => {
-    r.onmouseenter = () => { if (phone()) return; clearTimeout(back); if (shown !== flat[+r.dataset.i]) show(flat[+r.dataset.i]); };
+    r.onmouseenter = () => { if (phone() || flat[+r.dataset.i].still) return; clearTimeout(back); if (shown !== flat[+r.dataset.i]) show(flat[+r.dataset.i]); };
     r.onmouseleave = () => { if (phone() || !def.restore) return; back = setTimeout(() => { const home = chosen || def.start || flat[0]; if (shown !== home) show(home); }, 150); };
-    r.onclick = () => choose(r.classList.contains('on') && phone() ? null : r);
+    r.onclick = () => { if (!phone() && flat[+r.dataset.i].still) return; choose(r.classList.contains('on') && phone() ? null : r); };
     r.onkeydown = e => { if (e.key === 'Enter') r.click(); };
   });
   main.querySelector('.panel').onmouseleave = () => { if (!phone()) show(chosen || def.start || flat[0]); };
