@@ -81,8 +81,8 @@ const PAGES = {
           proj('dnd-cymatics-patterns.jpg', p.dnd_title, p.dnd_label, [fmt(p.dnd_text)], undefined, undefined, '2026'),
         ]],
         [cap(p.collab_heading), [
-          Object.assign(proj('collab-noctambule-oilhack.jpg', 'Noctambule', 'audiovisual film with Oilhack · 2026', ['A six-minute film by the visual artist Oilhack, made to our music. Every image was made by hand in an aquarium with inks and fluids, and filmed up close. December 2026.'], 'https://www.youtube.com/watch?v=IkL7et_auXM', 'Watch on YouTube'), { wide:true }),
-          Object.assign(proj('remix-celestial-awe.jpg', 'Celestial Awe (pause.dxa Remix)', 'remix of Rumpistol’s track · 2026', ['Our remix of Rumpistol’s Celestial Awe, from the Nebula remixes on The Rust Music. Released 9 December 2026.'], 'https://www.youtube.com/watch?v=38myC3A1t78', 'Listen on YouTube'), { full:true }),
+          Object.assign(proj('collab-noctambule-oilhack.jpg', 'Noctambule', 'audiovisual film with Oilhack · 2026', ['A six-minute film by the visual artist Oilhack, made to our music. Every image was made by hand in an aquarium with inks and fluids, and filmed up close. December 2026.'], 'https://www.youtube.com/watch?v=IkL7et_auXM', 'Watch'), { wide:true, yt:['IkL7et_auXM',0,'Noctambule · Oilhack × pause.dxa'] }),
+          Object.assign(proj('remix-celestial-awe.jpg', 'Celestial Awe (pause.dxa Remix)', 'remix of Rumpistol’s track · 2026', ['Our remix of Rumpistol’s Celestial Awe, from the Nebula remixes on The Rust Music. Released 9 December 2026.'], 'https://www.youtube.com/watch?v=38myC3A1t78', 'Listen'), { full:true, yt:['38myC3A1t78',0,'Celestial Awe (pause.dxa Remix) · Rumpistol'] }),
           proj('collab-garam-roti.jpg', p.garam_title, p.garam_label, [fmt(p.garam_text)], p.garam_link, 'More'),
           proj('collab-jnana-nada.jpg', p.jnana_title, p.jnana_label, [fmt(p.jnana_text)], p.jnana_link, 'Listen'),
           proj('collab-song-mothers-soul-card.jpg', p.film_title, p.film_label, [fmt(p.film_text)], p.film_link, 'More'),
@@ -135,7 +135,7 @@ const PAGES = {
           link:'https://soundcloud.com/dxa770/'+id, label:'Open on SoundCloud' }))],
         ['Remixes', [
           { d:'Dec 2026', t:'Celestial Awe (pause.dxa Remix)', c:'Rumpistol · Nebula remixes', img:'remix-celestial-awe.jpg', full:true,
-            html:`<h2>Celestial Awe (pause.dxa Remix)</h2><div class="txt"><p>Our remix of Rumpistol’s Celestial Awe, from the Nebula remixes on The Rust Music. Released 9 December 2026.</p></div>`, link:'https://www.youtube.com/watch?v=38myC3A1t78', label:'Listen on YouTube' },
+            html:`<h2>Celestial Awe (pause.dxa Remix)</h2><div class="txt"><p>Our remix of Rumpistol’s Celestial Awe, from the Nebula remixes on The Rust Music. Released 9 December 2026.</p></div>`, link:'https://www.youtube.com/watch?v=38myC3A1t78', label:'Listen', yt:['38myC3A1t78',0,'Celestial Awe (pause.dxa Remix) · Rumpistol'] },
         ]],
       ] };
   },
