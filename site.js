@@ -144,8 +144,8 @@ const PAGES = {
     const f = S.features;
     return { title: 'Features', intro: 'Films, articles and conversations about our work.',
       groups: [['', [
-        { d:'Dec 2026', t:'In conversation with Anandit Sachdev', c:'Serendipity Arts Festival', img:'feature-serendipity-chat.jpg', wide:true, html:`<h2>In conversation with Anandit Sachdev</h2><div class="txt"><p>A conversation with music playback at The Public Ear listening lab, curated by Antariksh Radio. Art Park, Panjim, 18 December 2026.</p></div>`, link:'https://www.youtube.com/watch?v=_rUzKVi2R2g&t=317s', label:'Watch on YouTube' },
-        { d:'Oct 2026', t:f.arte_title, c:'ARTE · Tracks', img:'arte-tracks-sahitya.jpg', wide:true, html:`<h2>${fmt(f.arte_title)}</h2><div class="txt">${P(fmt(f.arte_text))}</div>`, link:'https://www.arte.tv/fr/videos/126484-038-A/tracks/', label:'Watch on ARTE' },
+        { d:'Dec 2026', t:'In conversation with Anandit Sachdev', c:'Serendipity Arts Festival', img:'feature-serendipity-chat.jpg', wide:true, html:`<h2>In conversation with Anandit Sachdev</h2><div class="txt"><p>A conversation with music playback at The Public Ear listening lab, curated by Antariksh Radio. Art Park, Panjim, 18 December 2026.</p></div>`, link:'https://www.youtube.com/watch?v=_rUzKVi2R2g&t=317s', label:'Watch', yt:['_rUzKVi2R2g',317,'In conversation with Anandit Sachdev · The Public Ear'] },
+        { d:'Oct 2026', t:f.arte_title, c:'ARTE · Tracks', img:'arte-tracks-sahitya.jpg', wide:true, html:`<h2>${fmt(f.arte_title)}</h2><div class="txt">${P(fmt(f.arte_text))}</div>`, link:'https://www.youtube.com/watch?v=lc6LdH6_oPU&t=720s', label:'Watch', yt:['lc6LdH6_oPU',720,'ARTE · Tracks'] },
         { d:'Apr 2024', t:f.homegrown_title, c:'Homegrown', img:'deck-hands.jpg', wide:true, html:`<h2>${fmt(f.homegrown_title)}</h2><div class="txt">${P(fmt(f.homegrown_text))}</div>`, link:'https://homegrown.co.in/homegrown-explore/classic-meets-avant-garde-dhrupad-x-abelton-are-coming-together-at-this-mumbai-event', label:'Read on Homegrown' },
       ]]] };
   },
@@ -161,13 +161,26 @@ const PAGES = {
   },
 };
 
+/* ---------- small YouTube player, bottom right (Home live set, features) ---------- */
+function mini(id, start, cap, toggle){
+  let m = document.querySelector('.mini');
+  if (m) { const same = m.dataset.id === id; m.remove(); if (same && toggle) return; }
+  m = document.createElement('div'); m.className = 'mini'; m.dataset.id = id;
+  m.innerHTML = `<div class="bar"><span>${esc(cap)}</span><button aria-label="Close">×</button></div>
+    <iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0${start ? '&start=' + start : ''}" title="${esc(cap)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  m.querySelector('button').onclick = () => m.remove();
+  document.body.appendChild(m);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-yt]'); if (b) mini(b.dataset.yt, +b.dataset.start, b.dataset.cap); });
+
 /* ---------- rendering ---------- */
 function detailHTML(it){
   if (!it) return '';
   const media = it.video
     ? `<div class="media"><video src="${A(it.video)}" poster="${A(it.poster)}" muted loop playsinline autoplay></video></div>`
     : it.img ? `<div class="media${it.full?' full':''}${it.logo?' logo':''}"><img src="${A(it.img)}" alt=""></div>` : '';
-  const go = it.link ? `<a class="go" href="${esc(it.link)}">${esc(it.label || 'More')} ↗</a>` : '';
+  const go = it.yt ? `<button class="go" data-yt="${it.yt[0]}" data-start="${it.yt[1]||0}" data-cap="${esc(it.yt[2]||'')}">▶ ${esc(it.label || 'Watch')}</button>`
+    : it.link ? `<a class="go" href="${esc(it.link)}">${esc(it.label || 'More')} ↗</a>` : '';
   return `<div class="detail${it.wide || !media ? ' wide' : ''}">${media}<div>${it.html}${go}</div></div>`;
 }
 
@@ -181,9 +194,9 @@ function frame(page){
     <button class="x" aria-label="Close menu"><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2.6"><path d="M2 2l18 18M20 2L2 20"/></svg></button>
     <div class="lists">
       <div><div class="h">pages</div>${NAV.map(([h,t]) => `<a href="${h}">${t}</a>`).join('')}</div>
-      <div><div class="h">listen</div><a href="https://pausedxa.bandcamp.com/">Bandcamp</a><a href="https://soundcloud.com/dxa770">SoundCloud</a><a href="https://refugeworldwide.com/radio/dhrupad-and-drones-pause-dxa-22-jun-2026">Refuge Worldwide</a></div>
+      <div><div class="h">listen</div><a href="listen.html">Sets</a><a href="https://pausedxa.bandcamp.com/">Bandcamp</a><a href="https://soundcloud.com/dxa770">SoundCloud</a><a href="https://refugeworldwide.com/radio/dhrupad-and-drones-pause-dxa-22-jun-2026">Refuge Worldwide</a></div>
       <div><div class="h">contact</div><a href="mailto:${EMAIL}">${EMAIL}</a><a href="https://www.instagram.com/pause.dxa/">Instagram</a></div>
-    </div><a class="mark brand" href="index.html">pause.dxa</a><small>Preview of a new design. Not live.</small>`;
+    </div><a class="mark brand" href="index.html">pause.dxa</a>`;
   const tick = document.createElement('div'); tick.className = 'ticker';
   document.body.prepend(rail, top, menu); document.body.append(tick);
   rail.querySelector('button').onclick = () => menu.classList.add('open');
@@ -249,18 +262,9 @@ function render(def){
   if (lb) { const au = new Audio(A('audio/velvet-loop.m4a')); au.loop = true;
     lb.onclick = () => { au.paused ? au.play() : au.pause(); lb.lastChild.textContent = au.paused ? 'press to listen' : 'pause'; lb.classList.toggle('on', !au.paused); }; }
 
-  // home: press to watch live set — Omnivoid ed.005 opens in a small player, bottom right
+  // home: press to watch live set — Omnivoid ed.005 opens in the small player, bottom right
   const wb = main.querySelector('#watch');
-  if (wb) wb.onclick = () => {
-    if (lb && lb.classList.contains('on')) lb.click();
-    let m = document.querySelector('.mini');
-    if (m) { m.remove(); return; }
-    m = document.createElement('div'); m.className = 'mini';
-    m.innerHTML = `<div class="bar"><span>Live at Omnivoid ed.005 · Aura Studios, Chennai</span><button aria-label="Close">×</button></div>
-      <iframe src="https://www.youtube-nocookie.com/embed/xvVE1rS0Ldc?autoplay=1&rel=0" title="pause.dxa live at Omnivoid ed.005" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-    m.querySelector('button').onclick = () => m.remove();
-    document.body.appendChild(m);
-  };
+  if (wb) wb.onclick = () => { if (lb && lb.classList.contains('on')) lb.click(); mini('xvVE1rS0Ldc', 0, 'Live at Omnivoid ed.005 · Aura Studios, Chennai', true); };
 }
 
 

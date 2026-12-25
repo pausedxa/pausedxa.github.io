@@ -144,3 +144,5 @@ img,video{display:block;max-width:100%}
 .mini .bar button{background:none;border:0;color:var(--paper);font-size:22px;line-height:1;cursor:pointer;padding:0 6px}
 .mini iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 @media (max-width:900px){.mini{right:16px}}
+.detail button.go{background:transparent;color:inherit;font-family:inherit;cursor:pointer}
+.detail button.go:hover{background:var(--ink);color:var(--paper)}
