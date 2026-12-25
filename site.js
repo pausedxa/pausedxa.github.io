@@ -82,7 +82,7 @@ const PAGES = {
         ]],
         [cap(p.collab_heading), [
           Object.assign(proj('collab-noctambule-oilhack.jpg', 'Noctambule', 'audiovisual film with Oilhack · 2026', ['A six-minute film by the visual artist Oilhack, made to our music. Every image was made by hand in an aquarium with inks and fluids, and filmed up close. December 2026.'], 'https://www.youtube.com/watch?v=IkL7et_auXM', 'Watch on YouTube'), { wide:true }),
-          Object.assign(proj('remix-celestial-awe.jpg', 'Celestial Awe (pause.dxa Remix)', 'remix · 2026', ['Our remix of Rumpistol’s Celestial Awe, from the Nebula remixes on The Rust Music. Released 9 December 2026.'], 'https://www.youtube.com/watch?v=38myC3A1t78', 'Listen on YouTube'), { full:true }),
+          Object.assign(proj('remix-celestial-awe.jpg', 'Celestial Awe (pause.dxa Remix)', 'remix of Rumpistol · 2026', ['Our remix of Rumpistol’s Celestial Awe, from the Nebula remixes on The Rust Music. Released 9 December 2026.'], 'https://www.youtube.com/watch?v=38myC3A1t78', 'Listen on YouTube'), { full:true }),
           proj('collab-garam-roti.jpg', p.garam_title, p.garam_label, [fmt(p.garam_text)], p.garam_link, 'More'),
           proj('collab-jnana-nada.jpg', p.jnana_title, p.jnana_label, [fmt(p.jnana_text)], p.jnana_link, 'Listen'),
           proj('collab-song-mothers-soul-card.jpg', p.film_title, p.film_label, [fmt(p.film_text)], p.film_link, 'More'),
