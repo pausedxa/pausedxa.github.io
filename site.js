@@ -92,14 +92,14 @@ const PAGES = {
 
   'cymatics.html'(S){
     const c = S.cymatics;
-    const ins = (img, vid, t, x) => ({ d:'', t, c:'instrument', video:'cymatics/'+vid, poster:'cymatics/'+img, wide:true, html:`<h2>${fmt(t)}</h2><div class="txt">${P(fmt(x))}</div>` });
+    const ins = (img, vid, t, x) => ({ d:'', t, c:'', video:'cymatics/'+vid, poster:'cymatics/'+img, wide:true, html:`<h2>${fmt(t)}</h2><div class="txt">${P(fmt(x))}</div>` });
     return { title: 'Cymatics', intro: fmt(c.intro),
-      groups: [['Instruments', [
+      groups: [['', [
         ins('water-ime.jpg','water-ime.mp4',c.water_title,c.water_text),
         ins('chladni-hex.jpg','chladni-hex.mp4',c.chladni_title,c.chladni_text),
         ins('eidophone-demo.jpg','eidophone-demo.mp4',c.eido_title,c.eido_text),
       ]]],
-      start: { wide:true, html:`<h2>Cymatics</h2><div class="txt">${P(fmt(c.text))}</div><p class="cat">Choose an instrument on the left to watch it.</p>` } };
+      start: { wide:true, html:`<h2>Cymatics</h2><div class="txt">${P(fmt(c.text))}</div><p class="cat">Choose one on the left to watch it.</p>` } };
   },
 
   'performances.html'(S, G){
