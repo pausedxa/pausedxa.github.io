@@ -85,7 +85,7 @@ const PAGES = {
           Object.assign(proj('remix-celestial-awe.jpg', 'Celestial Awe (pause.dxa Remix)', 'remix of Rumpistol’s track · 2026', ['Our remix of Rumpistol’s Celestial Awe, from the Nebula remixes on The Rust Music. Released 9 December 2026.'], 'https://www.youtube.com/watch?v=38myC3A1t78', 'Listen'), { full:true, yt:['38myC3A1t78',0,'Celestial Awe (pause.dxa Remix) · Rumpistol'] }),
           proj('collab-garam-roti.jpg', p.garam_title, p.garam_label, [fmt(p.garam_text)], p.garam_link, 'More'),
           proj('collab-jnana-nada.jpg', p.jnana_title, p.jnana_label, [fmt(p.jnana_text)], p.jnana_link, 'Listen'),
-          proj('collab-song-mothers-soul-card.jpg', p.film_title, p.film_label, [fmt(p.film_text)], p.film_link, 'More'),
+          Object.assign(proj('collab-song-mothers-soul.jpg', p.film_title, p.film_label, [fmt(p.film_text)], p.film_link, 'More'), { full:true }),
         ]],
       ] };
   },
